@@ -21,13 +21,17 @@ export default function NowPage() {
               GitHub ↗
             </SpiralHoverAnchor>
             <br />
-           
+            <span className="prompt">→ </span>λ&nbsp; Building <strong style={{ color: "var(--keyword)" }}>MiniML</strong> — a small statically typed ML-family language in OCaml, with Hindley-Milner type inference, pattern-match checking, and an interpreter.{" "}
+            <SpiralHoverAnchor href="https://github.com/SuShoonLei/MiniML" target="_blank" rel="noreferrer" className="now-terminal-link" canvasW={200} canvasH={40} starCount={240}>
+              GitHub ↗
+            </SpiralHoverAnchor>
+            <br />
             <span className="prompt">→ </span>🔐&nbsp; Learning cybersecurity fundamentals<br />
             <span className="prompt">→ </span>🎓&nbsp; Finishing strong — graduating Dec 2026<br />
             <span className="prompt">→ </span>🌏&nbsp; Dreaming up the next travel destination ✈️
             <br />
             <span className="prompt" style={{ color: "var(--text3)" }}># </span>
-            <span style={{ color: "var(--text3)" }}>last updated: Oct 13, 2026</span>
+            <span style={{ color: "var(--text3)" }}>last updated: Dec 7, 2026</span>
           </div>
         </div>
         <div className="now-card reveal">

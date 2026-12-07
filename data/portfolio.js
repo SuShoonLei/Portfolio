@@ -280,6 +280,17 @@ export const PROJECTS = [
 
   // —— Systems, Distributed & Concurrency ——
   {
+    banner:"λ",
+    bannerBg:"linear-gradient(135deg,#1e1b4b,#312e81)",
+    title:"MiniML",
+    desc:"A small statically typed ML-family language implemented in OCaml. It infers Hindley-Milner types, checks pattern matches, and runs programs in an interpreter with a REPL. Test coverage is 87.18% (2190 of 2512 points, via bisect_ppx).",
+    tags:[["OCaml","tp"],["Type Inference","ti"],["Interpreter","tc"]],
+    links:[{ label:"⭐ GitHub", cls:"pl-gh", href:"https://github.com/SuShoonLei/MiniML" }],
+    category:"Systems, Distributed & Concurrency",
+    featured:true,
+    status:"in-progress",
+  },
+  {
     banner:"🧬",
     bannerBg:"linear-gradient(135deg,#2e2438,#3a3550)",
     title:"Factory Layout Optimizer (GA)",

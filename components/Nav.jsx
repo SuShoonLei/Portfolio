@@ -2,8 +2,13 @@ import { useState, useEffect, useRef } from "react";
 import { SpiralHoverAnchor } from "../SpiralHoverWrap.jsx";
 import BranchedNav from "./BranchedNav.jsx";
 
+const DESKTOP_MQ = "(min-width: 901px)";
+
 export function Nav({ scrolled }) {
   const [open, setOpen] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== "undefined" ? window.matchMedia(DESKTOP_MQ).matches : true
+  );
   const navRef = useRef(null);
 
   useEffect(() => {
@@ -12,14 +17,17 @@ export function Nav({ scrolled }) {
   }, [open]);
 
   useEffect(() => {
-    function onResize() {
-      if (window.innerWidth > 600) setOpen(false);
-    }
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
+    const mq = window.matchMedia(DESKTOP_MQ);
+    const onChange = () => {
+      setIsDesktop(mq.matches);
+      if (mq.matches) setOpen(false);
+    };
+    onChange();
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  // Publish header height (includes desktop tree) for sticky chips / section padding
+  // Slim header height only (logo row) for sticky chips / section padding
   useEffect(() => {
     const el = navRef.current;
     if (!el) return;
@@ -43,7 +51,6 @@ export function Nav({ scrolled }) {
 
   return (
     <>
-      {/* Backdrop outside <nav> so it always covers the viewport */}
       <div
         className={`nav-backdrop${open ? " open" : ""}`}
         onClick={close}
@@ -60,21 +67,28 @@ export function Nav({ scrolled }) {
         >
           Su <span>✦</span>
         </SpiralHoverAnchor>
-        <button
-          type="button"
-          className={`nav-toggle${open ? " open" : ""}`}
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          onClick={() => setOpen(o => !o)}
-        >
-          <span /><span /><span />
-        </button>
-        {/* Desktop: in-flow visible tree. Mobile: fixed drawer (see CSS).
-            Mobile uses backdrop-filter:none on nav so fixed positioning works. */}
-        <div className={`nav-links${open ? " open" : ""}`}>
-          <BranchedNav onNavigate={close} />
-        </div>
+        {!isDesktop && (
+          <button
+            type="button"
+            className={`nav-toggle${open ? " open" : ""}`}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen(o => !o)}
+          >
+            <span /><span /><span />
+          </button>
+        )}
+        {!isDesktop && (
+          <div className={`nav-links${open ? " open" : ""}`}>
+            <BranchedNav onNavigate={close} />
+          </div>
+        )}
       </nav>
+      {isDesktop && (
+        <aside className="nav-rail" aria-label="Site navigation">
+          <BranchedNav />
+        </aside>
+      )}
     </>
   );
 }
