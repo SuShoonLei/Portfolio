@@ -3,17 +3,19 @@ import { useOutletContext } from "react-router-dom";
 import { SpiralHoverAnchor } from "../SpiralHoverWrap.jsx";
 import { Tag } from "../components/Tag.jsx";
 import { SectionTitleDecrypt } from "../components/SectionTitleDecrypt.jsx";
+import { useReveal } from "../components/useReveal.js";
 import { PROJECTS, CATEGORY_ORDER } from "../data/portfolio.js";
 
 const CHIP_CLASSES = ["tc", "ti", "tv", "tg", "ty", "tp"];
 const PREVIEW_COUNT = 6;
 
 function ProjectCard({ banner, bannerBg, hackathon, title, desc, tags, links, linksByTitle, status }) {
+  const revealRef = useReveal();
   const resolvedLinks = linksByTitle?.[title] || links || [];
   const showInProgress = status && status !== "shipped";
 
   return (
-    <div className="project-card">
+    <div ref={revealRef} className="project-card" data-reveal>
       <div className="p-banner-wrap">
         <div className="p-banner" style={{ background: bannerBg }}>{banner}</div>
         {hackathon && <span className="hackathon-badge">🏆 Hackathon</span>}
@@ -44,7 +46,7 @@ function CategoryBlock({ category, items, linksByTitle, fullyExpanded }) {
   if (!items?.length) return null;
 
   const showAll = fullyExpanded || expanded;
-  const visible = showAll ? items : items.slice(0, PREVIEW_COUNT);
+  const shown = showAll ? items : items.slice(0, PREVIEW_COUNT);
   const remaining = items.length - PREVIEW_COUNT;
 
   return (
@@ -54,7 +56,7 @@ function CategoryBlock({ category, items, linksByTitle, fullyExpanded }) {
         <span className="cat-heading-count"> ({items.length})</span>
       </div>
       <div className="projects-grid">
-        {visible.map(project => (
+        {shown.map(project => (
           <ProjectCard key={project.title} {...project} linksByTitle={linksByTitle} />
         ))}
       </div>
