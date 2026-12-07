@@ -72,24 +72,29 @@ export default function ProjectsPage() {
   const { allProjectsUrl, linksByTitle } = config.projects;
   const [filter, setFilter] = useState("All");
 
+  const visibleProjects = useMemo(
+    () => PROJECTS.filter(p => !p.hidden),
+    []
+  );
+
   const counts = useMemo(() => {
     const map = Object.fromEntries(CATEGORY_ORDER.map(c => [c, 0]));
-    for (const p of PROJECTS) {
+    for (const p of visibleProjects) {
       if (map[p.category] != null) map[p.category] += 1;
     }
     return map;
-  }, []);
+  }, [visibleProjects]);
 
   const populatedCategories = CATEGORY_ORDER.filter(cat => counts[cat] > 0);
 
   const featured = useMemo(() => {
-    const list = PROJECTS.filter(p => p.featured);
+    const list = visibleProjects.filter(p => p.featured);
     return [...list].sort((a, b) => {
       if (a.status === "shipped" && b.status !== "shipped") return -1;
       if (b.status === "shipped" && a.status !== "shipped") return 1;
       return 0;
     });
-  }, []);
+  }, [visibleProjects]);
 
   const showFeatured = filter === "All" && featured.length > 0;
   const categoriesToShow = filter === "All"
@@ -108,7 +113,7 @@ export default function ProjectsPage() {
           className={`tag tc cat-filter-chip${filter === "All" ? " is-active" : ""}`}
           onClick={() => setFilter("All")}
         >
-          All ({PROJECTS.length})
+          All ({visibleProjects.length})
         </button>
         {populatedCategories.map((cat, i) => (
           <button
@@ -134,7 +139,7 @@ export default function ProjectsPage() {
         <CategoryBlock
           key={category}
           category={category}
-          items={PROJECTS.filter(p =>
+          items={visibleProjects.filter(p =>
             p.category === category && (filter !== "All" || !p.featured)
           )}
           linksByTitle={linksByTitle}
