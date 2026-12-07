@@ -2,7 +2,7 @@
 
 Personal portfolio site for **Su Shoon Lei Khaing**, CS senior at SUNY Oswego.
 
-**Live site:** https://sushoonlei.vercel.app/now
+**Live site:** https://sushoonlei.github.io/Portfolio/
 
 ## Features
 
@@ -85,7 +85,3 @@ Portfolio/
 | `npm run build` | Production build → `dist/` (+ `404.html`) |
 | `npm run preview` | Preview production build |
 | `npm run backend` | Run Spring Boot API |
-
-## License
-
-ISC
