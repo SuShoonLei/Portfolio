@@ -1,23 +1,33 @@
-import { useState, useEffect } from "react";
-import { NavLink } from "react-router-dom";
+import { useState, useEffect, useRef } from "react";
 import { SpiralHoverAnchor } from "../SpiralHoverWrap.jsx";
-import { NAV_LINKS } from "../data/portfolio.js";
+import BranchedNav from "./BranchedNav.jsx";
 
 export function Nav({ scrolled }) {
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    function onResize() {
-      if (window.innerWidth > 600) setOpen(false);
-    }
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, []);
+  const navRef = useRef(null);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
   }, [open]);
+
+  // Publish header height so sticky chips / section padding clear the fixed nav
+  useEffect(() => {
+    const el = navRef.current;
+    if (!el) return;
+
+    const setNavH = () => {
+      document.documentElement.style.setProperty("--nav-h", `${el.offsetHeight}px`);
+    };
+    setNavH();
+    const ro = new ResizeObserver(setNavH);
+    ro.observe(el);
+    window.addEventListener("resize", setNavH);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", setNavH);
+    };
+  }, []);
 
   function close() {
     setOpen(false);
@@ -25,12 +35,17 @@ export function Nav({ scrolled }) {
 
   return (
     <>
+      {/* Backdrop + drawer sit outside <nav> so backdrop-filter on nav
+          does not become their containing block (full-viewport fixed). */}
       <div
         className={`nav-backdrop${open ? " open" : ""}`}
         onClick={close}
         aria-hidden={!open}
       />
-      <nav className={scrolled ? "scrolled" : ""}>
+      <div className={`nav-links${open ? " open" : ""}`}>
+        <BranchedNav onNavigate={close} />
+      </div>
+      <nav ref={navRef} className={scrolled ? "scrolled" : ""}>
         <SpiralHoverAnchor
           to="/"
           className="nav-logo"
@@ -50,19 +65,6 @@ export function Nav({ scrolled }) {
         >
           <span /><span /><span />
         </button>
-        <ul className={`nav-links${open ? " open" : ""}`}>
-          {NAV_LINKS.map(([to, label]) => (
-            <li key={to}>
-              <NavLink
-                to={to}
-                className={({ isActive }) => (isActive ? "active" : undefined)}
-                onClick={close}
-              >
-                {label}
-              </NavLink>
-            </li>
-          ))}
-        </ul>
       </nav>
     </>
   );
