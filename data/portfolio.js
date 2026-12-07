@@ -22,7 +22,73 @@ export const CERTS = [
   { logo:"🔷", name:"Introduction to Scala", issuer:"LinkedIn Learning Community", date:"Issued Feb 2025", tags:[["Scala","tv"]] },
 ];
 
+export const CATEGORY_ORDER = [
+  "AI Agents & LLM Apps",
+  "Distributed Systems & Backend",
+  "Real-time Data & Observability",
+  "Full-Stack Products",
+  "Developer Tools",
+  "Systems & Performance",
+  "Games & Creative",
+  "Social Impact",
+];
+
 export const PROJECTS = [
+  {
+    banner:"🤖",
+    bannerBg:"linear-gradient(135deg,#2a2438,#3d4a5c)",
+    title:"Multi-agent code reviewer",
+    desc:"Planned multi-agent system that reviews pull requests with specialized LLM agents.",
+    tags:[["Planned","tp"]],
+    links:[],
+    category:"AI Agents & LLM Apps",
+    featured:true,
+    status:"planned",
+  },
+  {
+    banner:"🗄️",
+    bannerBg:"linear-gradient(135deg,#243038,#3a4a5c)",
+    title:"Distributed key-value store with Raft consensus",
+    desc:"Planned distributed KV store exploring Raft-based replication and fault tolerance.",
+    tags:[["Planned","tp"]],
+    links:[],
+    category:"Distributed Systems & Backend",
+    featured:true,
+    status:"planned",
+  },
+  {
+    banner:"📝",
+    bannerBg:"linear-gradient(135deg,#2a2430,#3d4a5c)",
+    title:"Real-time collaborative editor",
+    desc:"Planned real-time collaborative editor with live presence and shared editing.",
+    tags:[["Planned","tp"]],
+    links:[],
+    category:"Real-time Data & Observability",
+    featured:true,
+    status:"planned",
+  },
+  {
+    banner:"🔥",
+    bannerBg:"linear-gradient(135deg,#2e2430,#4a3a38)",
+    title:"PyroWatch 2.0",
+    desc:"Planned next generation of PyroWatch — wildfire / fire-risk monitoring and alerts.",
+    tags:[["Planned","tp"]],
+    links:[],
+    category:"Social Impact",
+    featured:true,
+    status:"planned",
+  },
+  {
+    banner:"🎮",
+    bannerBg:"linear-gradient(135deg,#2e2438,#3a3550)",
+    title:"Unity game with AI-driven NPCs",
+    desc:"Planned Unity game featuring NPCs driven by AI decision-making.",
+    tags:[["Planned","tp"]],
+    links:[],
+    category:"Games & Creative",
+    featured:true,
+    status:"planned",
+  },
   {
     banner:"🍲",
     bannerBg:"linear-gradient(135deg,#2e2430,#4a3a38)",
@@ -30,6 +96,9 @@ export const PROJECTS = [
     desc:"Multi-page Next.js app that helps people cook with what they already have. Tracks ingredient expiry, suggests meals by cuisine preference, builds grocery lists from eating habits, and logs weekly grocery and eating-out spend—with a sticker-style mascot brand and 3D holographic week-folder cards.",
     tags:[["In Progress","tp"],["Next.js","tc"],["TypeScript","ti"],["Tailwind","tv"],["Framer Motion","tg"],["Zustand","ty"]],
     links:[{ label:"⭐ GitHub", cls:"pl-gh", href:"https://github.com/SuShoonLei/Kitchi" }],
+    category:"Full-Stack Products",
+    featured:false,
+    status:"in-progress",
   },
   {
     banner:"🖐️",
@@ -41,6 +110,9 @@ export const PROJECTS = [
       // TODO: add Gestura live link when deployed
       { label:"⭐ GitHub", cls:"pl-gh", href:"https://github.com/SuShoonLei/Gestura" },
     ],
+    category:"Full-Stack Products",
+    featured:false,
+    status:"in-progress",
   },
   {
     banner:"🎭",
@@ -49,6 +121,9 @@ export const PROJECTS = [
     desc:"Multiplayer charades where a CLIP vision model is the judge. Teams submit words, performers act on camera, and on-device AI guesses live from a decoy pool—React, Socket.IO, and Transformers.js, no server-side inference.",
     tags:[["React","tc"],["TypeScript","ti"],["Socket.IO","tv"],["CLIP / AI","tg"],["Vite","ty"],["In Progress","tp"]],
     links:[{ label:"⭐ GitHub", cls:"pl-gh", href:"https://github.com/SuShoonLei/Camrades" }],
+    category:"AI Agents & LLM Apps",
+    featured:false,
+    status:"in-progress",
   },
   {
     banner:"📡",
@@ -57,6 +132,9 @@ export const PROJECTS = [
     desc:"Java TCP/UDP benchmarking suite: client-server pairs measure RTT and throughput across payload sizes, warm-up rounds, optional XOR obfuscation, and JSON export for plotting.",
     tags:[["Java","ty"],["TCP/UDP","tc"],["Sockets","tv"],["Networking","ti"],["Benchmarking","tg"]],
     links:[{ label:"⭐ GitHub", cls:"pl-gh", href:"https://github.com/SuShoonLei/SocketBench" }],
+    category:"Systems & Performance",
+    featured:false,
+    status:"shipped",
   },
   {
     banner:"🧬",
@@ -65,10 +143,11 @@ export const PROJECTS = [
     desc:"Parallel genetic algorithm that places factory stations on a 2D grid to maximize pairwise affinity—multi-worker evolution with live visualization.",
     tags:[["Java","ty"],["Genetic Algorithm","tv"],["Parallel","tc"],["Optimization","ti"],["Swing/GUI","tp"]],
     links:[{ label:"⭐ GitHub", cls:"pl-gh", href:"https://github.com/SuShoonLei/GeneticAlgorithm" }],
+    category:"Systems & Performance",
+    featured:false,
+    status:"shipped",
   },
 ];
-
-export const BUILT_PROJECTS = [];
 
 export const WEBSITES = [
   {
