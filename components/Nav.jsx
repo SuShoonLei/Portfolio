@@ -11,7 +11,15 @@ export function Nav({ scrolled }) {
     return () => { document.body.style.overflow = ""; };
   }, [open]);
 
-  // Publish header height so sticky chips / section padding clear the fixed nav
+  useEffect(() => {
+    function onResize() {
+      if (window.innerWidth > 600) setOpen(false);
+    }
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  // Publish header height (includes desktop tree) for sticky chips / section padding
   useEffect(() => {
     const el = navRef.current;
     if (!el) return;
@@ -35,16 +43,12 @@ export function Nav({ scrolled }) {
 
   return (
     <>
-      {/* Backdrop + drawer sit outside <nav> so backdrop-filter on nav
-          does not become their containing block (full-viewport fixed). */}
+      {/* Backdrop outside <nav> so it always covers the viewport */}
       <div
         className={`nav-backdrop${open ? " open" : ""}`}
         onClick={close}
         aria-hidden={!open}
       />
-      <div className={`nav-links${open ? " open" : ""}`}>
-        <BranchedNav onNavigate={close} />
-      </div>
       <nav ref={navRef} className={scrolled ? "scrolled" : ""}>
         <SpiralHoverAnchor
           to="/"
@@ -65,6 +69,11 @@ export function Nav({ scrolled }) {
         >
           <span /><span /><span />
         </button>
+        {/* Desktop: in-flow visible tree. Mobile: fixed drawer (see CSS).
+            Mobile uses backdrop-filter:none on nav so fixed positioning works. */}
+        <div className={`nav-links${open ? " open" : ""}`}>
+          <BranchedNav onNavigate={close} />
+        </div>
       </nav>
     </>
   );
