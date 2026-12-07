@@ -1,27 +1,23 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useOutletContext } from "react-router-dom";
 import { SpiralHoverAnchor } from "../SpiralHoverWrap.jsx";
 import { Tag } from "../components/Tag.jsx";
 import { SectionTitleDecrypt } from "../components/SectionTitleDecrypt.jsx";
 import { PROJECTS, CATEGORY_ORDER } from "../data/portfolio.js";
 
-const STATUS_LABEL = {
-  "in-progress": "In progress",
-  planned: "Planned",
-};
-
 const CHIP_CLASSES = ["tc", "ti", "tv", "tg", "ty", "tp"];
+const PREVIEW_COUNT = 6;
 
 function ProjectCard({ banner, bannerBg, hackathon, title, desc, tags, links, linksByTitle, status }) {
   const resolvedLinks = linksByTitle?.[title] || links || [];
-  const statusLabel = status && status !== "shipped" ? STATUS_LABEL[status] : null;
+  const showInProgress = status && status !== "shipped";
 
   return (
     <div className="project-card">
       <div className="p-banner-wrap">
         <div className="p-banner" style={{ background: bannerBg }}>{banner}</div>
         {hackathon && <span className="hackathon-badge">🏆 Hackathon</span>}
-        {statusLabel && <span className="status-badge">{statusLabel}</span>}
+        {showInProgress && <span className="status-badge">In progress</span>}
       </div>
       <div className="p-body">
         <div className="p-title">{title}</div>
@@ -43,16 +39,30 @@ function ProjectCard({ banner, bannerBg, hackathon, title, desc, tags, links, li
   );
 }
 
-function CategoryBlock({ category, items, linksByTitle }) {
+function CategoryBlock({ category, items, linksByTitle, fullyExpanded }) {
+  const [expanded, setExpanded] = useState(false);
   if (!items?.length) return null;
+
+  const showAll = fullyExpanded || expanded;
+  const visible = showAll ? items : items.slice(0, PREVIEW_COUNT);
+  const remaining = items.length - PREVIEW_COUNT;
+
   return (
     <div className="projects-built-block">
-      <div className="cat-heading">{category}</div>
+      <div className="cat-heading">
+        {category}
+        <span className="cat-heading-count"> ({items.length})</span>
+      </div>
       <div className="projects-grid">
-        {items.map(project => (
+        {visible.map(project => (
           <ProjectCard key={project.title} {...project} linksByTitle={linksByTitle} />
         ))}
       </div>
+      {!fullyExpanded && remaining > 0 && !expanded && (
+        <button type="button" className="show-more-btn" onClick={() => setExpanded(true)}>
+          Show {remaining} more
+        </button>
+      )}
     </div>
   );
 }
@@ -62,13 +72,29 @@ export default function ProjectsPage() {
   const { allProjectsUrl, linksByTitle } = config.projects;
   const [filter, setFilter] = useState("All");
 
-  const populatedCategories = CATEGORY_ORDER.filter(cat =>
-    PROJECTS.some(p => p.category === cat)
-  );
-  const featured = PROJECTS.filter(
-    p => p.featured && p.status !== "planned" && (filter === "All" || p.category === filter)
-  );
-  const categoriesToShow = filter === "All" ? populatedCategories : populatedCategories.filter(c => c === filter);
+  const counts = useMemo(() => {
+    const map = Object.fromEntries(CATEGORY_ORDER.map(c => [c, 0]));
+    for (const p of PROJECTS) {
+      if (map[p.category] != null) map[p.category] += 1;
+    }
+    return map;
+  }, []);
+
+  const populatedCategories = CATEGORY_ORDER.filter(cat => counts[cat] > 0);
+
+  const featured = useMemo(() => {
+    const list = PROJECTS.filter(p => p.featured);
+    return [...list].sort((a, b) => {
+      if (a.status === "shipped" && b.status !== "shipped") return -1;
+      if (b.status === "shipped" && a.status !== "shipped") return 1;
+      return 0;
+    });
+  }, []);
+
+  const showFeatured = filter === "All" && featured.length > 0;
+  const categoriesToShow = filter === "All"
+    ? populatedCategories
+    : populatedCategories.filter(c => c === filter);
 
   return (
     <section id="projects">
@@ -82,7 +108,7 @@ export default function ProjectsPage() {
           className={`tag tc cat-filter-chip${filter === "All" ? " is-active" : ""}`}
           onClick={() => setFilter("All")}
         >
-          All
+          All ({PROJECTS.length})
         </button>
         {populatedCategories.map((cat, i) => (
           <button
@@ -91,13 +117,13 @@ export default function ProjectsPage() {
             className={`tag ${CHIP_CLASSES[i % CHIP_CLASSES.length]} cat-filter-chip${filter === cat ? " is-active" : ""}`}
             onClick={() => setFilter(cat)}
           >
-            {cat}
+            {cat} ({counts[cat]})
           </button>
         ))}
       </div>
 
-      {featured.length > 0 && (
-        <div className="projects-grid">
+      {showFeatured && (
+        <div className="projects-grid projects-featured-grid">
           {featured.map(project => (
             <ProjectCard key={project.title} {...project} linksByTitle={linksByTitle} />
           ))}
@@ -108,8 +134,11 @@ export default function ProjectsPage() {
         <CategoryBlock
           key={category}
           category={category}
-          items={PROJECTS.filter(p => p.category === category)}
+          items={PROJECTS.filter(p =>
+            p.category === category && (filter !== "All" || !p.featured)
+          )}
           linksByTitle={linksByTitle}
+          fullyExpanded={filter !== "All"}
         />
       ))}
 
